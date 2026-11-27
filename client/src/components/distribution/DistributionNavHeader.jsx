@@ -1,18 +1,10 @@
 import React from 'react';
 import {
-  Network, MapPin, Receipt, Award, FileText, ShieldCheck, ChevronRight
+  MapPin, Receipt, Award, FileText, ShieldCheck, ChevronRight
 } from 'lucide-react';
 
 export default function DistributionNavHeader({ activeTab, onSelectTab }) {
   const tabs = [
-    {
-      id: 'distribution-network',
-      label: 'Multi-Level Network',
-      shortLabel: 'Network Tree',
-      icon: Network,
-      color: '#4f46e5',
-      desc: 'Hierarchy & Accounts'
-    },
     {
       id: 'geographical-management',
       label: 'Geographical Master',

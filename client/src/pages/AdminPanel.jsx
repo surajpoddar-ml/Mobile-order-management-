@@ -16,14 +16,13 @@ import { AdminProductWarranty } from '../components/warranty/AdminProductWarrant
 import { AdminChatManagement } from '../components/chat/AdminChatManagement';
 import AdminMediaGallery from '../components/media/AdminMediaGallery';
 import AdminDistributorCredit from '../components/credit/AdminDistributorCredit';
-import SuperAdminDistributionNetwork from '../components/distribution/SuperAdminDistributionNetwork';
 import GeographicalManagement from '../components/distribution/GeographicalManagement';
 import DistributionPaymentManagement from '../components/distribution/DistributionPaymentManagement';
 import PaymentReliabilityView from '../components/distribution/PaymentReliabilityView';
 import DistributionReports from '../components/distribution/DistributionReports';
 import DistributionAuditLogs from '../components/distribution/DistributionAuditLogs';
 import DistributionNavHeader from '../components/distribution/DistributionNavHeader';
-import { MessageSquare, Network, MapPin, Award, Receipt } from 'lucide-react';
+import { MessageSquare, MapPin, Award, Receipt } from 'lucide-react';
 
 export const AdminPanel = () => {
   const { user, navigate, logout } = useAuth();
@@ -1316,7 +1315,6 @@ export const AdminPanel = () => {
       badge: 'INDIA MASTER',
       badgeColor: '#4f46e5',
       items: [
-        { id: 'distribution-network', label: 'Multi-Level Network', icon: Network, badge: null, color: '#4f46e5' },
         { id: 'geographical-management', label: 'Geographical Master', icon: MapPin, badge: '36 States/UT', color: '#059669' },
         { id: 'distribution-payments', label: 'Wholesale Settlements', icon: Receipt, badge: null, color: '#d97706' },
         { id: 'reliability-scores', label: 'Payment Reliability', icon: Award, badge: null, color: '#7c3aed' },
@@ -3187,16 +3185,6 @@ export const AdminPanel = () => {
         {/* ======================================================== */}
         {activeTab === 'distributor-credit' && (
           <AdminDistributorCredit />
-        )}
-
-        {/* ======================================================== */}
-        {/* ========= VIEW: MULTI-LEVEL DISTRIBUTION NETWORK ======= */}
-        {/* ======================================================== */}
-        {activeTab === 'distribution-network' && (
-          <div>
-            <DistributionNavHeader activeTab={activeTab} onSelectTab={setActiveTab} />
-            <SuperAdminDistributionNetwork onNavigateTab={setActiveTab} />
-          </div>
         )}
 
         {/* ======================================================== */}
