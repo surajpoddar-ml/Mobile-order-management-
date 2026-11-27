@@ -1,6 +1,7 @@
 import React, { useState, useRef } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { getMediaUrl } from '../services/api';
+import CreditBalanceSection from './credit/CreditBalanceSection';
 import {
   X,
   Camera,
@@ -363,6 +364,19 @@ export const UserProfileModal = ({ isOpen, onClose, onCreditClick }) => {
               </div>
             </div>
           </div>
+
+          {/* Credit Balance UI Section for Distributor and Retailer (Matches Reference Design) */}
+          {(isDistributor || isRetailer) && (
+            <div style={{ marginBottom: '16px' }}>
+              <CreditBalanceSection
+                onCreditClick={(type) => {
+                  if (onCreditClick) {
+                    onCreditClick(type);
+                  }
+                }}
+              />
+            </div>
+          )}
 
           {/* Upload Status Alerts */}
           {uploading && (

@@ -358,6 +358,9 @@ export const AdminDistributorCredit = () => {
       if (res.success) {
         setDistInterestMsg({ type: 'success', text: res.message });
         loadDistributorCredits(searchQuery);
+        window.dispatchEvent(new Event('mws_notifications_refresh'));
+        window.dispatchEvent(new Event('mws_credit_updated'));
+        try { localStorage.setItem('mws_credit_last_update', Date.now().toString()); } catch (e) {}
         if (selectedDistributor && selectedDistributor.distributorId === distInterestTarget.distributorId) {
           loadLedger(selectedDistributor.distributorId, ledgerFilters);
         }
@@ -400,6 +403,9 @@ export const AdminDistributorCredit = () => {
         setAdjustSuccess(res.message);
         setShowAdjustConfirm(false);
         loadDistributorCredits(searchQuery);
+        window.dispatchEvent(new Event('mws_notifications_refresh'));
+        window.dispatchEvent(new Event('mws_credit_updated'));
+        try { localStorage.setItem('mws_credit_last_update', Date.now().toString()); } catch (e) {}
 
         if (selectedDistributor && selectedDistributor.distributorId === adjustDistributor.distributorId) {
           loadLedger(selectedDistributor.distributorId, ledgerFilters);
@@ -448,6 +454,9 @@ export const AdminDistributorCredit = () => {
         setPaymentSuccess(res.message);
         setShowPaymentConfirm(false);
         loadDistributorCredits(searchQuery);
+        window.dispatchEvent(new Event('mws_notifications_refresh'));
+        window.dispatchEvent(new Event('mws_credit_updated'));
+        try { localStorage.setItem('mws_credit_last_update', Date.now().toString()); } catch (e) {}
 
         if (selectedDistributor && selectedDistributor.distributorId === paymentDistributor.distributorId) {
           loadLedger(selectedDistributor.distributorId, ledgerFilters);

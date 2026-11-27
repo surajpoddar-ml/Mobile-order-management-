@@ -90,7 +90,11 @@ export const DistributorPortal = () => {
     fetchDistributorCredit();
     const handleCreditRefresh = () => fetchDistributorCredit();
     window.addEventListener('mws_notifications_refresh', handleCreditRefresh);
-    return () => window.removeEventListener('mws_notifications_refresh', handleCreditRefresh);
+    window.addEventListener('mws_credit_updated', handleCreditRefresh);
+    return () => {
+      window.removeEventListener('mws_notifications_refresh', handleCreditRefresh);
+      window.removeEventListener('mws_credit_updated', handleCreditRefresh);
+    };
   }, []);
 
   useEffect(() => {
@@ -274,6 +278,7 @@ export const DistributorPortal = () => {
         onOpenProfile={() => setIsProfileModalOpen(true)}
         onCreditClick={() => setActiveTab('credit')}
         creditAmount={distributorCredit?.availableCredit}
+        creditData={distributorCredit}
       />
 
       {/* User Personal Profile Details Modal */}
