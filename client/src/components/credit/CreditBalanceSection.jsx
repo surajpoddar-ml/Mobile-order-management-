@@ -88,7 +88,7 @@ export const CreditBalanceSection = ({
         style={{
           display: 'grid',
           gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
-          gap: '12px'
+          gap: '8px'
         }}
       >
         {/* Card 1: Available Credit (Green, Left) */}
@@ -102,16 +102,17 @@ export const CreditBalanceSection = ({
           title={onCreditClick ? 'Click to view credit ledger' : undefined}
           style={{
             background: '#ffffff',
-            border: '2px solid #22c55e',
-            borderRadius: '16px',
-            padding: '10px 14px',
+            border: '1.5px solid #22c55e',
+            borderRadius: '14px',
+            padding: '8px 10px',
             display: 'flex',
             alignItems: 'center',
-            gap: '10px',
+            gap: '8px',
             cursor: onCreditClick ? 'pointer' : 'default',
             boxShadow: '0 2px 8px rgba(34, 197, 94, 0.08)',
             transition: 'transform 0.15s ease, box-shadow 0.15s ease',
-            userSelect: 'none'
+            userSelect: 'none',
+            minWidth: 0
           }}
           onMouseEnter={(e) => {
             if (onCreditClick) {
@@ -128,8 +129,8 @@ export const CreditBalanceSection = ({
         >
           {/* Solid Green Wallet Icon (Exact Reference Screenshot Design) */}
           <svg
-            width="38"
-            height="32"
+            width="32"
+            height="28"
             viewBox="0 0 40 34"
             fill="none"
             xmlns="http://www.w3.org/2000/svg"
@@ -144,13 +145,13 @@ export const CreditBalanceSection = ({
             <circle cx="28" cy="18" r="2.5" fill="#ffffff" />
           </svg>
 
-          <div style={{ minWidth: 0, flex: 1 }}>
+          <div style={{ minWidth: 0, flex: 1, overflow: 'hidden' }}>
             <div
               style={{
                 color: '#16a34a',
-                fontSize: 'clamp(0.82rem, 2.3vw, 1.02rem)',
+                fontSize: 'clamp(0.72rem, 2vw, 0.88rem)',
                 fontWeight: 800,
-                lineHeight: 1.2,
+                lineHeight: 1.15,
                 whiteSpace: 'nowrap',
                 overflow: 'hidden',
                 textOverflow: 'ellipsis'
@@ -161,14 +162,13 @@ export const CreditBalanceSection = ({
             <div
               style={{
                 color: '#15803d',
-                fontSize: 'clamp(1.1rem, 3.4vw, 1.45rem)',
+                fontSize: 'clamp(0.85rem, 2.7vw, 1.15rem)',
                 fontWeight: 900,
-                letterSpacing: '-0.02em',
+                letterSpacing: '-0.01em',
                 lineHeight: 1.25,
-                marginTop: '2px',
+                marginTop: '1px',
                 whiteSpace: 'nowrap',
-                overflow: 'hidden',
-                textOverflow: 'ellipsis'
+                overflow: 'visible'
               }}
             >
               ₹{formatRupees(available)}
@@ -187,16 +187,17 @@ export const CreditBalanceSection = ({
           title={onCreditClick ? 'Click to view credit ledger' : undefined}
           style={{
             background: '#ffffff',
-            border: '2px solid #ef4444',
-            borderRadius: '16px',
-            padding: '10px 14px',
+            border: '1.5px solid #ef4444',
+            borderRadius: '14px',
+            padding: '8px 10px',
             display: 'flex',
             alignItems: 'center',
-            gap: '10px',
+            gap: '8px',
             cursor: onCreditClick ? 'pointer' : 'default',
             boxShadow: '0 2px 8px rgba(239, 68, 68, 0.08)',
             transition: 'transform 0.15s ease, box-shadow 0.15s ease',
-            userSelect: 'none'
+            userSelect: 'none',
+            minWidth: 0
           }}
           onMouseEnter={(e) => {
             if (onCreditClick) {
@@ -213,8 +214,8 @@ export const CreditBalanceSection = ({
         >
           {/* Solid Red Warning Triangle Icon (Exact Reference Screenshot Design) */}
           <svg
-            width="36"
-            height="32"
+            width="30"
+            height="28"
             viewBox="0 0 38 34"
             fill="none"
             xmlns="http://www.w3.org/2000/svg"
@@ -228,13 +229,13 @@ export const CreditBalanceSection = ({
             <circle cx="19" cy="26" r="2" fill="#ffffff" />
           </svg>
 
-          <div style={{ minWidth: 0, flex: 1 }}>
+          <div style={{ minWidth: 0, flex: 1, overflow: 'hidden' }}>
             <div
               style={{
                 color: '#dc2626',
-                fontSize: 'clamp(0.82rem, 2.3vw, 1.02rem)',
+                fontSize: 'clamp(0.72rem, 2vw, 0.88rem)',
                 fontWeight: 800,
-                lineHeight: 1.2,
+                lineHeight: 1.15,
                 whiteSpace: 'nowrap',
                 overflow: 'hidden',
                 textOverflow: 'ellipsis'
@@ -245,14 +246,13 @@ export const CreditBalanceSection = ({
             <div
               style={{
                 color: '#dc2626',
-                fontSize: 'clamp(1.1rem, 3.4vw, 1.45rem)',
+                fontSize: 'clamp(0.85rem, 2.7vw, 1.15rem)',
                 fontWeight: 900,
-                letterSpacing: '-0.02em',
+                letterSpacing: '-0.01em',
                 lineHeight: 1.25,
-                marginTop: '2px',
+                marginTop: '1px',
                 whiteSpace: 'nowrap',
-                overflow: 'hidden',
-                textOverflow: 'ellipsis'
+                overflow: 'visible'
               }}
             >
               ₹{formatRupees(due)}
@@ -271,10 +271,10 @@ export const CreditBalanceSection = ({
         }}
         title={onCreditClick ? 'Click to view credit ledger' : undefined}
         style={{
-          marginTop: '10px',
+          marginTop: '8px',
           background: 'linear-gradient(135deg, #0284c7 0%, #0066ff 100%)',
           borderRadius: '9999px',
-          padding: '10px 18px',
+          padding: '8px 14px',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
@@ -300,8 +300,8 @@ export const CreditBalanceSection = ({
         {/* White Circular Disc with Blue Checkmark */}
         <div
           style={{
-            width: '22px',
-            height: '22px',
+            width: '20px',
+            height: '20px',
             borderRadius: '50%',
             background: '#ffffff',
             display: 'flex',
@@ -311,18 +311,16 @@ export const CreditBalanceSection = ({
             boxShadow: '0 1px 4px rgba(0,0,0,0.15)'
           }}
         >
-          <Check size={14} color="#0066ff" strokeWidth={3.5} />
+          <Check size={13} color="#0066ff" strokeWidth={3.5} />
         </div>
 
         <span
           style={{
             color: '#ffffff',
-            fontSize: 'clamp(0.95rem, 2.8vw, 1.15rem)',
+            fontSize: 'clamp(0.88rem, 2.6vw, 1.08rem)',
             fontWeight: 800,
             letterSpacing: '0.01em',
-            whiteSpace: 'nowrap',
-            overflow: 'hidden',
-            textOverflow: 'ellipsis'
+            whiteSpace: 'nowrap'
           }}
         >
           Total Credit : ₹{formatRupees(total)}
