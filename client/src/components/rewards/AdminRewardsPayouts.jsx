@@ -21,12 +21,23 @@ import {
   Send,
   Package,
   Gift,
-  ExternalLink
+  ExternalLink,
+  Trophy
 } from 'lucide-react';
 import api from '../../services/api';
+import { AdminTopBuyersRanking } from '../ranking/AdminTopBuyersRanking';
 
 export const AdminRewardsPayouts = () => {
-  const [activeTab, setActiveTab] = useState('redemptions'); // 'redemptions' | 'users' | 'settings'
+  const [activeTab, setActiveTab] = useState(() => {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const subtab = params.get('subtab');
+      if (subtab && ['redemptions', 'users', 'ranking', 'settings'].includes(subtab)) {
+        return subtab;
+      }
+    } catch (e) {}
+    return 'redemptions';
+  }); // 'redemptions' | 'users' | 'ranking' | 'settings'
   const [metrics, setMetrics] = useState({
     totalTokens: 0,
     claimedTokens: 0,
@@ -373,6 +384,40 @@ export const AdminRewardsPayouts = () => {
           >
             <Users size={17} color={activeTab === 'users' ? '#059669' : '#94a3b8'} />
             <span>Reward Accounts Directory</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setActiveTab('ranking')}
+            style={{
+              padding: '16px 24px',
+              border: 'none',
+              borderBottom: activeTab === 'ranking' ? '3px solid #f59e0b' : '3px solid transparent',
+              background: activeTab === 'ranking' ? '#ffffff' : 'transparent',
+              color: activeTab === 'ranking' ? '#0f172a' : '#64748b',
+              fontWeight: activeTab === 'ranking' ? 800 : 600,
+              fontSize: '0.88rem',
+              cursor: 'pointer',
+              display: 'flex',
+              alignItems: 'center',
+              gap: '8px',
+              whiteSpace: 'nowrap'
+            }}
+          >
+            <Trophy size={17} color={activeTab === 'ranking' ? '#d97706' : '#94a3b8'} />
+            <span>Top Buyers Ranking</span>
+            <span
+              style={{
+                backgroundColor: '#fef3c7',
+                color: '#b45309',
+                fontSize: '0.68rem',
+                fontWeight: 800,
+                padding: '2px 7px',
+                borderRadius: '10px'
+              }}
+            >
+              LIVE
+            </span>
           </button>
 
           <button
@@ -798,7 +843,12 @@ export const AdminRewardsPayouts = () => {
           </div>
         )}
 
-        {/* TAB 3: SYSTEM SETTINGS */}
+        {/* TAB 3: TOP BUYERS RANKING MANAGEMENT */}
+        {activeTab === 'ranking' && (
+          <AdminTopBuyersRanking />
+        )}
+
+        {/* TAB 4: SYSTEM SETTINGS */}
         {activeTab === 'settings' && (
           <div style={{ padding: '24px', maxWidth: '640px' }}>
             <div style={{ fontWeight: 800, fontSize: '1.1rem', color: '#0f172a', marginBottom: '6px' }}>

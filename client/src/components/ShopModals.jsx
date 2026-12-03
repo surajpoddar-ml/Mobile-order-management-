@@ -389,6 +389,7 @@ export const ShopModals = () => {
         clearCart();
         setCheckoutStep('success');
         window.dispatchEvent(new Event('mws_notifications_refresh'));
+        window.dispatchEvent(new Event('mws_rankings_updated'));
       } else {
         alert(res.message || 'Failed to place order.');
       }

@@ -1,6 +1,7 @@
 import { Server as SocketIOServer } from 'socket.io';
 import jwt from 'jsonwebtoken';
 import { queryGet, queryRun } from '../database/db.js';
+import { getAnonymizedTop3BroadcastPayload } from './rankingService.js';
 
 const JWT_SECRET = process.env.JWT_SECRET || 'mobile_parts_super_secret_jwt_key_2026_auth_system';
 
@@ -58,6 +59,8 @@ export const initSocketIO = (httpServer) => {
 
     if (user.userType === 'Admin') {
       socket.join('admin_room');
+    } else if (user.userType === 'Retailer') {
+      socket.join('retailer_room');
     }
 
     // Join conversation room with authorization check
@@ -246,6 +249,25 @@ export const broadcastMessageDeleted = (conversationId, messageId, targetUserId)
       conversationId,
       messageId
     });
+  }
+};
+
+/**
+ * Broadcast real-time Top Buyer ranking update (anonymized Top 3 + timestamp only)
+ * to active Retailer and Admin sessions.
+ */
+export const broadcastRankingUpdate = async (trigger = 'order_update') => {
+  if (!ioInstance) return;
+  try {
+    const payload = await getAnonymizedTop3BroadcastPayload();
+    const eventData = {
+      ...payload,
+      trigger
+    };
+    ioInstance.to('retailer_room').emit('ranking:updated', eventData);
+    ioInstance.to('admin_room').emit('ranking:updated', eventData);
+  } catch (err) {
+    console.warn('[Ranking Socket Broadcast Notice]', err.message);
   }
 };
 

@@ -8,6 +8,7 @@ import { verifyToken, requireAdmin } from '../middleware/auth.js';
 import { createNotification } from '../services/notificationService.js';
 import { calculateOrderAmount } from '../services/paymentService.js';
 import { uploadFileToS3 } from '../services/s3Service.js';
+import { broadcastRankingUpdate } from '../services/socketService.js';
 import jwt from 'jsonwebtoken';
 
 const router = express.Router();
@@ -326,6 +327,11 @@ router.post('/', verifyToken, async (req, res) => {
       });
     }
 
+    // 4. Broadcast live ranking update if a Retailer completed an immediate credit purchase
+    if (userType === 'Retailer' && paymentStatus === 'Paid via Credit') {
+      broadcastRankingUpdate('retailer_credit_order').catch(() => {});
+    }
+
     return res.status(201).json({
       success: true,
       message: 'Order placed successfully!',
@@ -613,6 +619,10 @@ router.put('/admin/:id/status', verifyToken, requireAdmin, async (req, res) => {
       });
     }
 
+    if (existing.userType === 'Retailer') {
+      broadcastRankingUpdate('order_status_updated').catch(() => {});
+    }
+
     return res.status(200).json({
       success: true,
       message: `Order status updated to "${newStatus}" successfully.`,
@@ -667,6 +677,10 @@ router.put('/admin/:id/approve-payment', verifyToken, requireAdmin, async (req, 
       linkUrl: existing.userType === 'Distributor' ? '/distributor?tab=orders' : '/customer?tab=orders',
       dedupKey: `payment_approved_${existing.orderNumber}`
     });
+
+    if (existing.userType === 'Retailer') {
+      broadcastRankingUpdate('payment_approved').catch(() => {});
+    }
 
     return res.status(200).json({
       success: true,
@@ -723,6 +737,10 @@ router.put('/admin/:id/reject-payment', verifyToken, requireAdmin, async (req, r
       linkUrl: existing.userType === 'Distributor' ? '/distributor?tab=orders' : '/customer?tab=orders',
       dedupKey: `payment_rejected_${existing.orderNumber}_${Date.now()}`
     });
+
+    if (existing.userType === 'Retailer') {
+      broadcastRankingUpdate('payment_rejected').catch(() => {});
+    }
 
     return res.status(200).json({
       success: true,

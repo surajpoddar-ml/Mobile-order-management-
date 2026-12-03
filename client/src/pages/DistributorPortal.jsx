@@ -27,10 +27,12 @@ import {
   QrCode,
   ChevronRight,
   CreditCard,
-  RefreshCw
+  RefreshCw,
+  Trophy
 } from 'lucide-react';
 import { RewardsSection } from '../components/rewards/RewardsSection';
 import { LiveChatWindow } from '../components/chat/LiveChatWindow';
+import { RetailerTopBuyers } from '../components/ranking/RetailerTopBuyers';
 import { MessageSquare } from 'lucide-react';
 
 export const DistributorPortal = () => {
@@ -291,17 +293,28 @@ export const DistributorPortal = () => {
         }}
       />
 
-      {/* ====== 3. FIVE EVENLY SPACED NAVIGATION CARDS: PRODUCT CATALOG, MY ORDERS, CREDIT BALANCE, MY REWARD, LIVE CHAT ====== */}
+      {/* ====== 3. NAVIGATION CARDS (RETAILERS INCLUDE TOP BUYERS / MY RANKING BETWEEN MY ORDERS & MY REWARD) ====== */}
       <section className="portal-header-section" style={{
         maxWidth: '1240px',
         margin: '6px auto 0 auto',
         padding: '0 12px'
       }}>
-        <div style={{
-          display: 'grid',
-          gridTemplateColumns: 'repeat(5, 1fr)',
-          gap: '8px'
-        }}>
+        <style>{`
+          .portal-nav-cards-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 8px;
+          }
+          .portal-nav-cards-grid.is-retailer {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+          }
+          @media (min-width: 768px) {
+            .portal-nav-cards-grid.is-retailer {
+              grid-template-columns: repeat(6, 1fr);
+            }
+          }
+        `}</style>
+        <div className={`portal-nav-cards-grid ${user?.userType === 'Retailer' ? 'is-retailer' : ''}`}>
           {/* Card 1: Product Catalog */}
           <button
             type="button"
@@ -408,49 +421,100 @@ export const DistributorPortal = () => {
             </span>
           </button>
 
-          {/* Card 3: Available Credit */}
-          <button
-            type="button"
-            onClick={() => setActiveTab('credit')}
-            style={{
-              display: 'flex',
-              flexDirection: 'column',
-              alignItems: 'center',
-              justifyContent: 'center',
-              gap: '3px',
-              padding: '7px 4px',
-              borderRadius: '11px',
-              background: activeTab === 'credit' ? 'linear-gradient(135deg, #059669 0%, #047857 100%)' : '#ffffff',
-              color: activeTab === 'credit' ? '#ffffff' : '#1e293b',
-              border: activeTab === 'credit' ? '1px solid #059669' : '1px solid rgba(16, 185, 129, 0.22)',
-              boxShadow: activeTab === 'credit' ? '0 3px 10px rgba(16, 185, 129, 0.25)' : '0 1px 4px rgba(0, 0, 0, 0.04)',
-              cursor: 'pointer',
-              transition: 'all 0.2s ease',
-              textAlign: 'center',
-              minHeight: '50px'
-            }}
-          >
-            <div style={{
-              width: '20px',
-              height: '20px',
-              borderRadius: '6px',
-              background: activeTab === 'credit' ? 'rgba(255, 255, 255, 0.22)' : 'rgba(16, 185, 129, 0.12)',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              color: activeTab === 'credit' ? '#ffffff' : '#059669'
-            }}>
-              <CreditCard size={15} style={{ transform: 'scale(0.6)' }} />
-            </div>
-            <span style={{
-              fontSize: '0.72rem',
-              fontWeight: activeTab === 'credit' ? 800 : 700,
-              lineHeight: 1.15,
-              whiteSpace: 'nowrap'
-            }}>
-              Credit Balance
-            </span>
-          </button>
+          {/* Retailer Only: Top Buyers / My Ranking (Directly between My Orders and My Reward) */}
+          {user?.userType === 'Retailer' && (
+            <button
+              type="button"
+              onClick={() => setActiveTab('ranking')}
+              style={{
+                display: 'flex',
+                flexDirection: 'column',
+                alignItems: 'center',
+                justifyContent: 'center',
+                gap: '3px',
+                padding: '7px 4px',
+                borderRadius: '11px',
+                background: activeTab === 'ranking' ? 'linear-gradient(135deg, #f59e0b 0%, #d97706 100%)' : '#ffffff',
+                color: activeTab === 'ranking' ? '#ffffff' : '#1e293b',
+                border: activeTab === 'ranking' ? '1px solid #d97706' : '1px solid rgba(245, 158, 11, 0.35)',
+                boxShadow: activeTab === 'ranking' ? '0 3px 10px rgba(245, 158, 11, 0.32)' : '0 1px 4px rgba(0, 0, 0, 0.04)',
+                cursor: 'pointer',
+                transition: 'all 0.2s ease',
+                textAlign: 'center',
+                minHeight: '50px'
+              }}
+            >
+              <div style={{
+                width: '20px',
+                height: '20px',
+                borderRadius: '6px',
+                background: activeTab === 'ranking' ? 'rgba(255, 255, 255, 0.25)' : 'rgba(245, 158, 11, 0.14)',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                color: activeTab === 'ranking' ? '#ffffff' : '#d97706'
+              }}>
+                <Trophy size={13} />
+              </div>
+              <span style={{
+                fontSize: '0.68rem',
+                fontWeight: activeTab === 'ranking' ? 800 : 700,
+                lineHeight: 1.12,
+                whiteSpace: 'nowrap',
+                overflow: 'hidden',
+                textOverflow: 'ellipsis',
+                maxWidth: '100%'
+              }}>
+                Top Buyers / My Ranking
+              </span>
+            </button>
+          )}
+
+          {/* For Retailers: My Reward sits right after Top Buyers / My Ranking; for Distributors: Credit Balance sits here */}
+          {user?.userType !== 'Retailer' && (
+            <button
+              type="button"
+              onClick={() => setActiveTab('credit')}
+              style={{
+                display: 'flex',
+                flexDirection: 'column',
+                alignItems: 'center',
+                justifyContent: 'center',
+                gap: '3px',
+                padding: '7px 4px',
+                borderRadius: '11px',
+                background: activeTab === 'credit' ? 'linear-gradient(135deg, #059669 0%, #047857 100%)' : '#ffffff',
+                color: activeTab === 'credit' ? '#ffffff' : '#1e293b',
+                border: activeTab === 'credit' ? '1px solid #059669' : '1px solid rgba(16, 185, 129, 0.22)',
+                boxShadow: activeTab === 'credit' ? '0 3px 10px rgba(16, 185, 129, 0.25)' : '0 1px 4px rgba(0, 0, 0, 0.04)',
+                cursor: 'pointer',
+                transition: 'all 0.2s ease',
+                textAlign: 'center',
+                minHeight: '50px'
+              }}
+            >
+              <div style={{
+                width: '20px',
+                height: '20px',
+                borderRadius: '6px',
+                background: activeTab === 'credit' ? 'rgba(255, 255, 255, 0.22)' : 'rgba(16, 185, 129, 0.12)',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                color: activeTab === 'credit' ? '#ffffff' : '#059669'
+              }}>
+                <CreditCard size={15} style={{ transform: 'scale(0.6)' }} />
+              </div>
+              <span style={{
+                fontSize: '0.72rem',
+                fontWeight: activeTab === 'credit' ? 800 : 700,
+                lineHeight: 1.15,
+                whiteSpace: 'nowrap'
+              }}>
+                Credit Balance
+              </span>
+            </button>
+          )}
 
           {/* Card 4: My Reward */}
           <button
@@ -496,7 +560,53 @@ export const DistributorPortal = () => {
             </span>
           </button>
 
-          {/* Card 5: Live Chat */}
+          {/* Retailer Credit Balance Card */}
+          {user?.userType === 'Retailer' && (
+            <button
+              type="button"
+              onClick={() => setActiveTab('credit')}
+              style={{
+                display: 'flex',
+                flexDirection: 'column',
+                alignItems: 'center',
+                justifyContent: 'center',
+                gap: '3px',
+                padding: '7px 4px',
+                borderRadius: '11px',
+                background: activeTab === 'credit' ? 'linear-gradient(135deg, #059669 0%, #047857 100%)' : '#ffffff',
+                color: activeTab === 'credit' ? '#ffffff' : '#1e293b',
+                border: activeTab === 'credit' ? '1px solid #059669' : '1px solid rgba(16, 185, 129, 0.22)',
+                boxShadow: activeTab === 'credit' ? '0 3px 10px rgba(16, 185, 129, 0.25)' : '0 1px 4px rgba(0, 0, 0, 0.04)',
+                cursor: 'pointer',
+                transition: 'all 0.2s ease',
+                textAlign: 'center',
+                minHeight: '50px'
+              }}
+            >
+              <div style={{
+                width: '20px',
+                height: '20px',
+                borderRadius: '6px',
+                background: activeTab === 'credit' ? 'rgba(255, 255, 255, 0.22)' : 'rgba(16, 185, 129, 0.12)',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                color: activeTab === 'credit' ? '#ffffff' : '#059669'
+              }}>
+                <CreditCard size={15} style={{ transform: 'scale(0.6)' }} />
+              </div>
+              <span style={{
+                fontSize: '0.72rem',
+                fontWeight: activeTab === 'credit' ? 800 : 700,
+                lineHeight: 1.15,
+                whiteSpace: 'nowrap'
+              }}>
+                Credit Balance
+              </span>
+            </button>
+          )}
+
+          {/* Card 5/6: Live Chat */}
           <button
             type="button"
             onClick={() => setActiveTab('messages')}
@@ -1689,8 +1799,13 @@ export const DistributorPortal = () => {
       {/* ====== 5. MY REWARDS VIEW ====== */}
       {activeTab === 'rewards' && (
         <section style={{ maxWidth: '1240px', margin: '30px auto 80px', padding: '0 20px' }}>
-          <RewardsSection userType="Distributor" />
+          <RewardsSection userType={user?.userType === 'Retailer' ? 'Retailer' : 'Distributor'} />
         </section>
+      )}
+
+      {/* ====== 5b. TOP BUYERS / MY RANKING VIEW (RETAILERS ONLY) ====== */}
+      {activeTab === 'ranking' && user?.userType === 'Retailer' && (
+        <RetailerTopBuyers />
       )}
 {/* ====== 6. LIVE MESSAGING / LIVE CHAT VIEW ====== */}
       {activeTab === 'messages' && (

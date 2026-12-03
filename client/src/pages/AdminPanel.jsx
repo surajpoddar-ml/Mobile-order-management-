@@ -438,6 +438,7 @@ export const AdminPanel = () => {
         notify(`Order status updated to "${newStatus}".`);
         loadOrderData();
         window.dispatchEvent(new Event('mws_notifications_refresh'));
+        window.dispatchEvent(new Event('mws_rankings_updated'));
         if (selectedOrderDetails && selectedOrderDetails.id === orderId) {
           setSelectedOrderDetails(res.order);
         }
@@ -456,6 +457,7 @@ export const AdminPanel = () => {
         notify('Payment verified & approved! Order status moved to Processing.');
         loadOrderData();
         window.dispatchEvent(new Event('mws_notifications_refresh'));
+        window.dispatchEvent(new Event('mws_rankings_updated'));
         if (selectedOrderDetails && selectedOrderDetails.id === orderId) {
           setSelectedOrderDetails(res.order);
         }
@@ -479,6 +481,7 @@ export const AdminPanel = () => {
         notify('Payment rejected. Order has been cancelled.');
         loadOrderData();
         window.dispatchEvent(new Event('mws_notifications_refresh'));
+        window.dispatchEvent(new Event('mws_rankings_updated'));
         if (selectedOrderDetails && selectedOrderDetails.id === orderId) {
           setSelectedOrderDetails(res.order);
         }

@@ -775,6 +775,29 @@ export const api = {
       request(`/images/${id}`, { method: 'DELETE' })
   },
 
+  // Live Top Buyer Ranking System (Retailer Leaderboard & Admin Monitor)
+  rankings: {
+    getRetailerRanking: () =>
+      request('/rankings/retailer', { method: 'GET' }),
+
+    admin: {
+      getRetailerRankings: (params = {}) => {
+        const qs = new URLSearchParams();
+        if (params.search && params.search.trim()) qs.append('search', params.search.trim());
+        if (params.filter && params.filter !== 'all') qs.append('filter', params.filter);
+        if (params.sortBy) qs.append('sortBy', params.sortBy);
+        if (params.sortDir) qs.append('sortDir', params.sortDir);
+        if (params.page) qs.append('page', String(params.page));
+        if (params.limit) qs.append('limit', String(params.limit));
+        const queryString = qs.toString();
+        return request(`/rankings/admin/retailers${queryString ? `?${queryString}` : ''}`, { method: 'GET' });
+      },
+
+      getRetailerOrderAudit: (retailerId) =>
+        request(`/rankings/admin/retailers/${encodeURIComponent(retailerId)}/orders`, { method: 'GET' })
+    }
+  },
+
   // Distributor Credit Payment System Endpoints
   credits: {
     getMyCredit: () =>
